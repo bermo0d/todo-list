@@ -1,0 +1,33 @@
+.selectContainer {
+  position: relative;
+  display: inline-block;
+  width: 250px;
+}
+
+.customSelect {
+  width: 100%;
+  padding: 5px 24px 5px 15px;
+  font-size: 16px;
+  border: 2px solid #4CAF50;
+  border-radius: 8px;
+  background-color: #f9f9f9;
+  color: #333;
+  appearance: none; /* Убираем стандартную стрелку */
+  cursor: pointer;
+  transition: border-color 0.3s;
+}
+
+.customSelect:focus {
+  outline: none;
+  border-color: #45a049;
+}
+
+.selectArrow {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: #4CAF50;
+  font-size: 12px;
+}
