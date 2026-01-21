@@ -6,7 +6,7 @@ export default  async function Home() {
   const todos: Todo[] = await res.json();
 
   return (
-    <div>
+    <div className="App">
         <TodoList initialTodos={todos} />
     </div>
   );
