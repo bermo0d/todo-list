@@ -26,9 +26,21 @@ const TodoList = function ({initialTodos}: Props) {
     }
 
     const setTodoStatus = (todoId: Todo['id']) => {
-        setTodos(prev =>
-            prev.map(t => t.id === todoId ? { ...t, completed: !t.completed } : t)
-        );
+        setTodos(prev => {
+            let delta = 0;
+
+            const newTodos = prev.map(t => {
+            if (t.id !== todoId) return t;
+
+            const newCompleted = !t.completed;
+            delta = newCompleted ? -1 : 1;
+            return { ...t, completed: newCompleted };
+            });
+
+            setactiveTodosCount(activeTodosCount + delta);
+
+            return newTodos;
+        });
     }
 
     const [selectedFilter, setSelectedFilter] = useState("all")
@@ -47,17 +59,21 @@ const TodoList = function ({initialTodos}: Props) {
         setSelectedFilter(filter);
     }
 
+    const [activeTodosCount, setactiveTodosCount] = useState(filteredTodos.filter(t => !t.completed).length)
+
     return (
         <div>
             <TodoForm create={createTodo}/>
             <h1 className="text-3xl font-bold">Список Дел</h1>
-
-            <MySelect options={[
-                {value: "all", name: "Все"},
-                {value: "active", name: "Активные"},
-                {value: "completed", name: "Завершенные"}]}
-                value={selectedFilter}
-                onChange={filterTodos}/>
+            <div className="filter-container">
+                <span className="text-xl font-bold">Активно дел - {activeTodosCount}</span>
+                <MySelect options={[
+                    {value: "all", name: "Все"},
+                    {value: "active", name: "Активные"},
+                    {value: "completed", name: "Завершенные"}]}
+                    value={selectedFilter}
+                    onChange={filterTodos}/>
+            </div>
 
             {filteredTodos.map(t => <TodoItem remove={removeTodo} todo={t} set={setTodoStatus} key={t.id} />)}
         </div>
