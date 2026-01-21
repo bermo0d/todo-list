@@ -16,32 +16,30 @@ interface Props {
 
 const TodoList = function ({initialTodos}: Props) {
     const [todos, setTodos] = useState(initialTodos);
+    const [activeTodosCount, setactiveTodosCount] = useState(todos.filter(t => !t.completed).length)
 
     const createTodo = (newTodo: Todo) => {
         setTodos([...todos, newTodo])
+        setactiveTodosCount(activeTodosCount + 1)
     }
 
-    const removeTodo = (todoId: Todo["id"]) => {
-        setTodos(todos.filter(t => t.id !== todoId))
+    const removeTodo = (todo: Todo) => {
+        setTodos(todos.filter(t => t.id !== todo.id))
+        if (!todo.completed) {
+            setactiveTodosCount(activeTodosCount - 1)
+        }
     }
 
-    const setTodoStatus = (todoId: Todo['id']) => {
-        setTodos(prev => {
-            let delta = 0;
+    const setTodoStatus = (todo: Todo) => {
+        if (todo.completed) {
+            setactiveTodosCount(activeTodosCount + 1)
+        } else {
+            setactiveTodosCount(activeTodosCount - 1)
+        }
+        setTodos(prev => 
+            prev.map(t => t.id === todo.id ? { ...t, completed: !t.completed } : t) )
 
-            const newTodos = prev.map(t => {
-            if (t.id !== todoId) return t;
-
-            const newCompleted = !t.completed;
-            delta = newCompleted ? -1 : 1;
-            return { ...t, completed: newCompleted };
-            });
-
-            setactiveTodosCount(activeTodosCount + delta);
-
-            return newTodos;
-        });
-    }
+    };
 
     const [selectedFilter, setSelectedFilter] = useState("all")
 
@@ -58,8 +56,6 @@ const TodoList = function ({initialTodos}: Props) {
     const filterTodos = (filter: string) => {
         setSelectedFilter(filter);
     }
-
-    const [activeTodosCount, setactiveTodosCount] = useState(filteredTodos.filter(t => !t.completed).length)
 
     return (
         <div>

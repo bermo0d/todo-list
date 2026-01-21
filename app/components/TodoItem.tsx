@@ -4,8 +4,8 @@ import MyCheckbox from "./UI/checkbox/MyCheckbox"
 
 interface Props {
     todo: Todo;
-    remove: (todo: Todo["id"]) => void;
-    set: (todoId: Todo["id"]) => void;
+    remove: (todo: Todo) => void;
+    set: (todoId: Todo) => void;
 }
 const TodoItem = function ({todo, remove, set}: Props) {
     return (
@@ -14,7 +14,7 @@ const TodoItem = function ({todo, remove, set}: Props) {
                 <MyCheckbox todo={todo} set={set}/>   
             </div>
             <div className="todo__btns">
-                <MyButton onClick={() => remove(todo.id)}>Удалить</MyButton>
+                <MyButton onClick={() => remove(todo)}>Удалить</MyButton>
             </div>
         </div>
     )
