@@ -1,10 +1,12 @@
 'use client' 
 
-import { useState, useEffect } from "react";
-import TodoItem from "./TodoItem";
-import { Todo } from "../src/types/todo";
+import { useState, useMemo } from "react";
 
+import { Todo } from "../src/types/todo";
+import TodoItem from "./TodoItem";
 import TodoForm from "./TodoForm";
+import MySelect from "./UI/select/MySelect";
+
 
 
 interface Props {
@@ -29,12 +31,35 @@ const TodoList = function ({initialTodos}: Props) {
         );
     }
 
+    const [selectedFilter, setSelectedFilter] = useState("all")
+
+    const filteredTodos = useMemo(() => {
+        if (selectedFilter == "active") {
+            return todos.filter(t => !t.completed)
+        } 
+        if (selectedFilter == "completed") {
+            return todos.filter(t => t.completed)
+        } 
+        return todos
+    }, [selectedFilter, todos])
+
+    const filterTodos = (filter: string) => {
+        setSelectedFilter(filter);
+    }
+
     return (
         <div>
             <TodoForm create={createTodo}/>
-
             <h1 className="text-3xl font-bold">Список Дел</h1>
-            {todos.map(t => <TodoItem remove={removeTodo} todo={t} set={setTodoStatus} key={t.id} />)}
+
+            <MySelect options={[
+                {value: "all", name: "Все"},
+                {value: "active", name: "Активные"},
+                {value: "completed", name: "Завершенные"}]}
+                value={selectedFilter}
+                onChange={filterTodos}/>
+
+            {filteredTodos.map(t => <TodoItem remove={removeTodo} todo={t} set={setTodoStatus} key={t.id} />)}
         </div>
     )
 }
