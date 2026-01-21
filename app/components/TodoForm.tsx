@@ -1,8 +1,8 @@
 import { useState, MouseEvent } from "react";
 
 import { Todo } from "../src/types/todo";
-import MyButton from "./MyButton";
-import MyInput from "./MyInput";
+import MyButton from "./UI/button/MyButton";
+import MyInput from "./UI/input/MyInput";
 
 interface Props {
     create: (newTodo: Todo) => void;
