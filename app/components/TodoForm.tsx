@@ -12,15 +12,16 @@ const TodoForm = function ({create}: Props) {
     const [todo, setTodo] = useState({title: "", completed: false});
 
     const addNewTodo = (e: MouseEvent<HTMLButtonElement>) => {
-            e.preventDefault()
+        e.preventDefault()
+        if (todo.title.trim()) {
             const newTodo: Todo = {
                 ...todo, id: Date.now()
             }
-    
+
             create(newTodo);
             setTodo({title: "", completed: false})
-    
         }
+    }
 
     return (
         <form>
@@ -28,7 +29,7 @@ const TodoForm = function ({create}: Props) {
                 value={todo.title}
                 onChange={e => setTodo({...todo, title: e.target.value})} 
                 type="text" 
-                placeholder="Например, название поста"
+                placeholder="Например, новая задача"
             />
             <MyButton onClick={addNewTodo}>Добавить</MyButton>
         </form>
