@@ -7,7 +7,7 @@ export default  async function Home() {
 
   return (
     <div>
-        <TodoList todos={todos} />
+        <TodoList initialTodos={todos} />
     </div>
   );
 }

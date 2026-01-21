@@ -4,13 +4,17 @@ import { useState } from "react";
 import TodoItem from "./TodoItem";
 import { Todo } from "../src/types/todo";
 
+interface Props {
+    initialTodos: Todo[];
+}
 
-const TodoList = function (props) {
-    const [todos, setTodos] = useState<Todo[]>(props.todos);
 
+const TodoList = function ({initialTodos}: Props) {
+    const [todos, setTodos] = useState(initialTodos);
     return (
         <div>
-            {todos.map(todo => <TodoItem todo={todo} key={todo.id} />)}
+            <h1 className="text-3xl font-bold">Список Дел</h1>
+            {todos.map(t => <TodoItem todo={t} key={t.id} />)}
         </div>
     )
 }

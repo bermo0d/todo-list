@@ -1,10 +1,13 @@
 import React from "react"
+import { Todo } from "../src/types/todo";
 
-
-const TodoItem = function (props) {
+interface Props {
+    todo: Todo;
+}
+const TodoItem = function ({todo}: Props) {
     return (
         <div>
-            <h1>{props.todo.title}</h1>
+            <div>{todo.title}</div>
         </div>
     )
 }
