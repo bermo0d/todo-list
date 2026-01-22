@@ -7,13 +7,16 @@ import TodoItem from "./TodoItem";
 import TodoForm from "./TodoForm";
 import MySelect from "./UI/select/MySelect";
 
+import { useSyncedLocalStorage } from "./SyncLocalStorage";
+
 interface Props {
     initialTodos: Todo[];
 }
 
 
 const TodoList = function ({initialTodos}: Props) {
-    const [todos, setTodos] = useState(initialTodos);
+    const [todos, setTodos] = useSyncedLocalStorage('todos', initialTodos);
+
     const [activeTodosCount, setactiveTodosCount] = useState(todos.filter(t => !t.completed).length)
 
     const createTodo = (newTodo: Todo) => {
