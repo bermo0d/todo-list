@@ -5,7 +5,7 @@ import { useState, useMemo } from "react";
 import { Todo } from "../src/types/todo";
 import TodoItem from "./TodoItem";
 import TodoForm from "./TodoForm";
-import MySelect from "./UI/select/MySelect";
+import TodoFilter from "./TodoFilter";
 
 import { useSyncedLocalStorage } from "./SyncLocalStorage";
 
@@ -64,7 +64,7 @@ const TodoList = function ({initialTodos}: Props) {
                 
             <div className="form-and-filter-container">
                 <TodoForm create={createTodo}/>
-                <MySelect options={[
+                <TodoFilter options={[
                     {value: "all", name: "Все"},
                     {value: "active", name: "Активные"},
                     {value: "completed", name: "Завершенные"}]}

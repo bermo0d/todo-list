@@ -1,4 +1,3 @@
-import { Todo } from "@/app/src/types/todo"
 import styles from "./MySelect.module.css"
 
 
