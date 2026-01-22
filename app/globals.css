@@ -25,3 +25,11 @@ body {
   align-items: center;
   font-size: 17px;
 }
+
+.form-and-filter-container {
+  display: flex;
+  margin-top: 15px;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 17px;
+}

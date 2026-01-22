@@ -7,6 +7,7 @@ export default  async function Home() {
 
   return (
     <div className="App">
+        <h1 className="text-4xl font-bold text-center">Список Дел</h1>
         <TodoList initialTodos={todos} />
     </div>
   );

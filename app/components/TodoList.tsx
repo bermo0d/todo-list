@@ -7,8 +7,6 @@ import TodoItem from "./TodoItem";
 import TodoForm from "./TodoForm";
 import MySelect from "./UI/select/MySelect";
 
-
-
 interface Props {
     initialTodos: Todo[];
 }
@@ -59,10 +57,10 @@ const TodoList = function ({initialTodos}: Props) {
 
     return (
         <div>
-            <TodoForm create={createTodo}/>
-            <h1 className="text-3xl font-bold">Список Дел</h1>
-            <div className="filter-container">
-                <span className="text-xl font-bold">Активно дел - {activeTodosCount}</span>
+            <h1 className="text-xl font-bold">Активно дел - {activeTodosCount}</h1>
+                
+            <div className="form-and-filter-container">
+                <TodoForm create={createTodo}/>
                 <MySelect options={[
                     {value: "all", name: "Все"},
                     {value: "active", name: "Активные"},

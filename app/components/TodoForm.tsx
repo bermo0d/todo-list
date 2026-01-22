@@ -24,15 +24,17 @@ const TodoForm = function ({create}: Props) {
     }
 
     return (
-        <form>
-            <MyInput
-                value={todo.title}
-                onChange={e => setTodo({...todo, title: e.target.value})} 
-                type="text" 
-                placeholder="Например, новая задача"
-            />
-            <MyButton onClick={addNewTodo}>Добавить</MyButton>
-        </form>
+        <div>
+            <form>
+                <MyInput
+                    value={todo.title}
+                    onChange={e => setTodo({...todo, title: e.target.value})} 
+                    type="text" 
+                    placeholder="Например, новая задача"
+                />
+                <MyButton onClick={addNewTodo}>Добавить</MyButton>
+            </form>
+        </div>
     )
 }
 
